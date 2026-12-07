@@ -1,589 +1,246 @@
+from pathlib import Path
+import re
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stop Bullying With Sticker ★</title>
+src_path = Path("/mnt/data/Texte collé(9).txt")
+html = src_path.read_text(encoding="utf-8")
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+# Update page metadata and make the visual direction explicitly webcore.
+html = html.replace(
+    "<title>Stop Bullying With Sticker ★</title>",
+    "<title>STOP BULLYING RISHAN ★ Internet.exe</title>"
+)
 
+# Add a chaotic webcore layer before the existing styles.
+webcore_css = r"""
+/* === INTERNET / WEBCORE CHAOS UPDATE === */
 :root {
-  --blue: #1685d8;
-  --dark-blue: #0756a5;
-  --pink: #ff91c8;
-  --purple: #a68bff;
-  --yellow: #fff28a;
+  --acid: #e8ff45;
+  --hot-pink: #ff4fbd;
+  --electric: #6c4dff;
+  --ink: #10152d;
 }
-
-* {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: 'VT323', monospace;
-  color: #17233c;
   background:
-    linear-gradient(to bottom,
-      #79c9ff 0%,
-      #d8f3ff 52%,
-      #83c75c 53%,
-      #3d9b40 100%);
-  overflow-x: hidden;
+    radial-gradient(circle at 8% 12%, #ff8ed4 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 22%, #fff45b 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 80%, #b4fffb 0 2px, transparent 3px),
+    linear-gradient(135deg, #70d7ff 0%, #c5f6ff 42%, #9dff9c 43%, #65c96d 100%);
+  background-size: 46px 46px, 63px 63px, 37px 37px, auto;
+  cursor: crosshair;
 }
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-/* Desktop */
-
-.desktop {
-  min-height: 100vh;
-  padding: 28px;
-  position: relative;
-  padding-bottom: 90px;
-}
-
-.desktop-icons {
-  position: absolute;
-  top: 24px;
-  left: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.desktop-icon {
-  width: 85px;
-  text-align: center;
-  color: white;
-  text-shadow: 1px 2px 3px #183b62;
-  font-size: 19px;
-  cursor: pointer;
-}
-
-.desktop-icon span {
+.desktop::before {
+  content: "★ WELCOME 2 MY WEIRD LITTLE WEBSITE ★  BEST VIEWED WITH 800x600 ★";
   display: block;
-  font-size: 35px;
-  margin-bottom: 3px;
-  filter: drop-shadow(2px 3px 2px #555);
-}
-
-/* Stickers */
-
-.sticker {
-  position: absolute;
-  font-size: clamp(35px, 5vw, 65px);
-  filter: drop-shadow(3px 4px 2px #3336);
-  animation: float 3s ease-in-out infinite;
-  user-select: none;
-  z-index: 3;
-}
-
-.sticker.one { top: 80px; right: 12%; }
-.sticker.two { top: 330px; left: 5%; animation-delay: .7s; }
-.sticker.three { bottom: 120px; right: 8%; animation-delay: 1.2s; }
-.sticker.four { top: 55%; right: 24%; animation-delay: .3s; }
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-13px) rotate(5deg); }
-}
-
-/* Main window */
-
-.window {
-  width: min(760px, 90%);
-  margin: 55px auto 30px;
-  background: #e9e9e9;
-  border: 3px solid white;
-  box-shadow: 7px 8px 0 #173c6470;
-  position: relative;
-  z-index: 5;
-}
-
-.titlebar {
-  background: linear-gradient(90deg, #0752a7, #48a4ed);
-  color: white;
-  padding: 10px 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  font-weight: bold;
-  border-bottom: 2px solid #06458e;
-}
-
-.window-controls {
-  display: flex;
-  gap: 4px;
-}
-
-.window-controls button {
-  width: 23px;
-  height: 22px;
-  border: 1px solid white;
-  background: #d7eaff;
-  color: #073c7b;
-  font-weight: bold;
-  font-size: 14px;
-  padding: 0;
-}
-
-.window-content {
-  padding: clamp(20px, 5vw, 48px);
-  text-align: center;
-  background:
-    radial-gradient(#c8e7ff 1px, transparent 1px),
-    #f6f7ff;
-  background-size: 12px 12px;
-}
-
-.eyebrow {
-  display: inline-block;
-  background: var(--yellow);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 8px;
   padding: 6px 12px;
-  border: 2px solid #222;
-  font-size: 20px;
-  transform: rotate(-2deg);
-  margin-bottom: 20px;
+  color: #10152d;
+  background: var(--acid);
+  border: 2px dashed #10152d;
+  font: bold 13px Arial, sans-serif;
+  letter-spacing: 1px;
+  transform: rotate(-1deg);
+  animation: ticker-wiggle 2.4s ease-in-out infinite;
 }
-
-h1 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(22px, 4vw, 39px);
-  line-height: 1.55;
-  color: #145caa;
-  text-shadow: 3px 3px 0 #a6dcff;
-  margin: 8px 0 18px;
+@keyframes ticker-wiggle {
+  0%,100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(1deg) translateY(-3px); }
 }
-
-.subtitle {
-  font-size: 27px;
-  line-height: 1.2;
-  max-width: 550px;
-  margin: 0 auto 25px;
+.titlebar { background: linear-gradient(90deg, #2711a6, #ff4fbd 58%, #19a8e8); }
+.window { outline: 3px solid #fff; box-shadow: 9px 10px 0 #17152d; }
+.window-content {
+  background:
+    radial-gradient(#ff79c8 1px, transparent 1px),
+    linear-gradient(135deg, #fff8ff, #e8faff);
+  background-size: 13px 13px, auto;
 }
-
-.cat-banner {
-  font-size: clamp(48px, 9vw, 85px);
-  margin: 15px 0;
-  letter-spacing: 8px;
-}
-
-.main-button {
-  border: 3px solid #fff;
-  outline: 2px solid #174c85;
-  background: linear-gradient(#ffb3db, #f36cae);
-  color: #50113b;
-  padding: 13px 22px;
-  font-size: 25px;
-  box-shadow: 3px 4px 0 #555;
-  transition: .15s;
-}
-
-.main-button:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 2px 0 #555;
-}
-
-.secondary-button {
-  border: 2px solid #5b86b4;
-  background: #d9edff;
-  padding: 10px 18px;
-  font-size: 21px;
-  margin: 8px;
-  color: #164c82;
-}
-
-.menu-bar {
-  display: flex;
-  gap: 22px;
-  padding: 7px 12px;
-  background: #ededed;
-  border-bottom: 1px solid #aaa;
+.eyebrow {
+  background: var(--acid);
+  box-shadow: 4px 4px 0 #16152c;
   font-family: Arial, sans-serif;
-  font-size: 13px;
+  font-weight: 900;
 }
-
-/* Info cards */
-
-.section {
-  width: min(850px, 90%);
-  margin: 45px auto;
-  position: relative;
-  z-index: 5;
+h1 { color: #4022c8; text-shadow: 3px 3px 0 #ff8ed4, 6px 6px 0 #fff; }
+.main-button {
+  background: linear-gradient(#ff9cdb, #ff4fbd);
+  border-radius: 2px;
+  color: #2a0730;
+  font-weight: 900;
+  text-shadow: 1px 1px #fff8;
 }
-
-.card {
-  background: #fff8f1;
-  border: 3px solid white;
-  outline: 2px solid #245e8c;
-  box-shadow: 6px 7px 0 #244e5e55;
-  margin: 22px 0;
-}
-
+.card { box-shadow: 7px 8px 0 #17152d; }
 .card-header {
-  background: linear-gradient(90deg, #ed78b6, #ffb5d8);
-  padding: 9px 14px;
-  color: #54204b;
-  font-size: 22px;
+  background: repeating-linear-gradient(135deg, #ff83ca 0 12px, #ffa7dc 12px 24px);
+  border-bottom: 2px solid #17152d;
+  font-weight: bold;
 }
-
-.card-body {
-  padding: 22px;
-  font-size: 25px;
-  line-height: 1.3;
-}
-
-.card-body h2 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 15px;
-  line-height: 1.8;
-  color: #2464a7;
-}
-
-.sticker-wall {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
+.sticker-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sticker-box {
-  min-height: 100px;
+  position: relative;
+  min-height: 112px;
+  padding: 10px;
+  color: #16152d;
+  background: #fff;
+  border: 3px solid #16152d;
+  box-shadow: 4px 4px 0 #ff4fbd;
+  font: 900 clamp(15px, 2vw, 22px)/1.1 Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+.sticker-box:nth-child(3n) { background: var(--acid); box-shadow: 4px 4px 0 #6046ff; }
+.sticker-box:nth-child(3n + 1) { background: #ffc5e8; }
+.sticker-box:hover { animation: sticker-shake .22s linear infinite; }
+@keyframes sticker-shake {
+  0%,100% { transform: rotate(-2deg) scale(1.05); }
+  50% { transform: rotate(2deg) scale(1.08); }
+}
+.sticker-box small {
+  display: block;
+  margin-top: 7px;
+  font: bold 10px Arial, sans-serif;
+  letter-spacing: 1px;
+}
+.web-sticker {
+  position: absolute;
+  z-index: 4;
   display: grid;
   place-items: center;
-  background: #e4f2ff;
-  border: 2px dashed #6c9fd0;
-  font-size: 48px;
-  transform: rotate(var(--rotation));
-  transition: .2s;
+  width: 116px;
+  min-height: 54px;
+  padding: 8px;
+  border: 3px solid #111;
+  box-shadow: 4px 4px 0 #1118;
+  color: #111;
+  background: var(--acid);
+  font: 900 14px/1 Arial, sans-serif;
+  text-align: center;
+  transform: rotate(-9deg);
+  animation: float 3s ease-in-out infinite;
+  pointer-events: none;
 }
-
-.sticker-box:hover {
-  transform: rotate(0deg) scale(1.1);
-  background: #ffe1f1;
-}
-
-.message {
+.web-sticker.pink { background: #ff83ce; transform: rotate(8deg); }
+.web-sticker.blue { background: #8beaff; transform: rotate(-5deg); }
+.web-sticker.one { top: 135px; right: 4%; }
+.web-sticker.two { top: 410px; left: 3%; animation-delay: .6s; }
+.web-sticker.three { bottom: 160px; right: 4%; animation-delay: 1s; }
+.web-sticker.four { top: 62%; right: 13%; animation-delay: .3s; }
+.chaos-ticker {
+  width: min(850px, 90%);
+  margin: 12px auto;
+  overflow: hidden;
+  border: 2px solid #15152c;
   background: #fff;
-  border: 2px inset #bbb;
-  padding: 16px;
-  font-size: 25px;
-  line-height: 1.35;
-  margin: 18px 0;
+  box-shadow: 4px 4px 0 #ff4fbd;
+  white-space: nowrap;
+  font: bold 16px Arial, sans-serif;
 }
-
-footer {
-  text-align: center;
-  padding: 25px 10px 45px;
-  color: white;
-  text-shadow: 1px 2px 3px #174b2b;
-  font-size: 21px;
+.chaos-ticker span {
+  display: inline-block;
+  padding: 8px 0;
+  animation: ticker-scroll 18s linear infinite;
 }
-
-/* Taskbar */
-
-.taskbar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 43px;
-  background: linear-gradient(#3999e9, #0754a8);
-  border-top: 2px solid #8bc8ff;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  padding: 4px 8px;
-  gap: 12px;
-  color: white;
-  font-family: Arial, sans-serif;
+@keyframes ticker-scroll {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
 }
-
-.start {
-  background: linear-gradient(#72d95c, #258d2c);
-  border: 2px solid #c5f9a7;
-  border-radius: 5px;
-  color: white;
-  font-weight: bold;
-  padding: 6px 17px;
-  font-size: 15px;
+.pixel-cat {
+  display: inline-grid;
+  place-items: center;
+  width: 88px;
+  height: 72px;
+  margin: 4px;
+  background: #fff;
+  border: 3px solid #15152c;
+  box-shadow: 4px 4px 0 #ff4fbd;
+  font: 900 38px Arial, sans-serif;
+  transform: rotate(-4deg);
+  animation: float 2.8s ease-in-out infinite;
 }
-
-.task-label {
-  background: #1767b6;
-  padding: 7px 20px;
-  border: 1px solid #8bc8ff;
-  flex: 1;
-  max-width: 240px;
-}
-
-.clock {
-  margin-left: auto;
-  background: #1265b4;
-  padding: 8px 12px;
-}
-
-/* Modal */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #001b3c99;
-  z-index: 50;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.modal.show {
-  display: flex;
-}
-
-.modal-box {
-  width: min(440px, 100%);
-  background: #eee;
-  border: 3px solid white;
-  box-shadow: 8px 8px 0 #1117;
-}
-
-.modal-content {
-  padding: 22px;
-  font-size: 24px;
-  text-align: center;
-}
-
+.taskbar { background: linear-gradient(#ff63bd, #7d39d7); border-top: 2px solid #ffd6f0; }
+.start { background: linear-gradient(#a6ff68, #32a83c); color: #10220e; }
+.clock { background: #4022a8; }
+.message { border: 3px dashed #7b43d8; background: #fffaff; }
 @media (max-width: 600px) {
-  .desktop { padding: 12px; }
-  .desktop-icons { display: none; }
-  .window { margin-top: 45px; width: 96%; }
-  .sticker.one { right: 3%; top: 20px; }
-  .sticker.two { left: 1%; top: 65%; }
-  .sticker.four { display: none; }
-  .sticker-wall { grid-template-columns: repeat(2, 1fr); }
-  .section { width: 94%; }
-  .subtitle { font-size: 23px; }
+  .web-sticker { transform: scale(.75); }
+  .web-sticker.one { top: 92px; right: -4px; }
+  .web-sticker.two { top: auto; bottom: 120px; left: -12px; }
+  .web-sticker.three, .web-sticker.four { display: none; }
+  .sticker-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-</style>
-</head>
+"""
 
-<body>
+html = html.replace("</style>", webcore_css + "\n</style>", 1)
 
-<div class="desktop">
+# Replace the original floating emoji stickers with typographic webcore stickers.
+html = re.sub(
+    r'  <!-- Floating stickers -->.*?  <!-- Main window -->',
+    """  <!-- Floating webcore stickers -->
+  <div class="web-sticker one">NO<br>BULLYING!</div>
+  <div class="web-sticker pink two">LEAVE ME<br>ALONE!</div>
+  <div class="web-sticker blue three">STOP ✖</div>
+  <div class="web-sticker pink four">NOT YOUR<br>STICKER!</div>
 
-  <!-- Desktop icons -->
-  <div class="desktop-icons">
-    <div class="desktop-icon" onclick="scrollToSection('about')">
-      <span>💻</span>My Computer
-    </div>
-    <div class="desktop-icon" onclick="scrollToSection('stickers')">
-      <span>🗂️</span>Stickers
-    </div>
-    <div class="desktop-icon" onclick="scrollToSection('message')">
-      <span>💌</span>Messages
-    </div>
-    <div class="desktop-icon">
-      <span>🗑️</span>Recycle Bin
-    </div>
-  </div>
+  <!-- Main window -->""",
+    html,
+    flags=re.S
+)
 
-  <!-- Floating stickers -->
-  <div class="sticker one">🐈‍⬛</div>
-  <div class="sticker two">💿</div>
-  <div class="sticker three">💗</div>
-  <div class="sticker four">🖱️</div>
+# Replace icon emoji with retro text/icon motifs while keeping the desktop navigation.
+html = html.replace('<span>💻</span>My Computer', '<span>▣</span>My Computer')
+html = html.replace('<span>🗂️</span>Stickers', '<span>▤</span>Stickers')
+html = html.replace('<span>💌</span>Messages', '<span>✉</span>Messages')
+html = html.replace('<span>🗑️</span>Recycle Bin', '<span>▧</span>Recycle Bin')
+html = html.replace('<span>🖥️ Stop Bullying With Sticker.exe</span>', '<span>★ Stop Bullying With Sticker.exe</span>')
+html = html.replace('<div class="cat-banner">🐱 💻 🐈‍⬛</div>',
+                    '<div class="cat-banner"><span class="pixel-cat">=^.^=</span><span class="pixel-cat">x_x</span><span class="pixel-cat">^ω^</span></div>')
+html = html.replace('★ NO BULLYING RISHAN ★', '★ NO BULLYING RISHAN ★  //  INTERNET POLICE ONLINE')
+html = html.replace('<div class="card-header">📁 About this website.exe</div>',
+                    '<div class="card-header">[ ABOUT_THIS_WEBSITE.EXE ]</div>')
+html = html.replace('<div class="card-header">🗂️ My Internet Sticker Collection</div>',
+                    '<div class="card-header">[ MY INTERNET STICKER COLLECTION ]</div>')
+html = html.replace('<div class="card-header">💌 Message Center</div>',
+                    '<div class="card-header">[ MESSAGE CENTER // INBOX ]</div>')
+html = html.replace('<div style="text-align:center;font-size:48px;">\n          🐈‍⬛ 💗 🖥️\n        </div>',
+                    '<div style="text-align:center;font-size:24px;font-weight:bold;color:#6c4dff;">* meow.exe *  ♥  * respect.exe *</div>')
 
-  <!-- Main window -->
-  <main class="window">
+# Replace sticker wall emoji grid with chaotic meme-like sticker labels.
+html = re.sub(
+    r'<div class="sticker-wall">.*?</div>',
+    """<div class="sticker-wall">
+            <div class="sticker-box" style="--rotation:-4deg">NO BULLYING<small>100% SERIOUS</small></div>
+            <div class="sticker-box" style="--rotation:3deg">LEAVE ME ALONE<small>GO AWAY.EXE</small></div>
+            <div class="sticker-box" style="--rotation:-2deg">STOP ✖<small>NOT FUNNY</small></div>
+            <div class="sticker-box" style="--rotation:4deg">MEOW MODE<small>CAT ENERGY</small></div>
+            <div class="sticker-box" style="--rotation:2deg">NOPE!!!<small>ACCESS DENIED</small></div>
+            <div class="sticker-box" style="--rotation:-3deg">FACE = PRIVATE<small>KEEP OUT</small></div>
+            <div class="sticker-box" style="--rotation:4deg">BRUH...</div>
+            <div class="sticker-box" style="--rotation:-4deg">RESPECT.exe<small>NOW LOADING...</small></div>
+          </div>""",
+    html,
+    count=1,
+    flags=re.S
+)
 
-    <div class="titlebar">
-      <span>🖥️ Stop Bullying With Sticker.exe</span>
-      <div class="window-controls">
-        <button onclick="minimizeWindow()">_</button>
-        <button onclick="alert('This website is already maximized!')">□</button>
-        <button onclick="alert('You cannot close the message! ♡')">×</button>
-      </div>
-    </div>
+# Add scrolling internet ticker under the hero window.
+html = html.replace(
+    '  <!-- About -->',
+    '  <div class="chaos-ticker"><span>★ INTERNET POLICE ONLINE ★ NO FACE STICKERS WITHOUT PERMISSION ★ THIS WEBSITE IS 100% DRAMATIC ★ MEOW MEOW MEOW ★ RESPECT THE BOUNDARIES ★</span></div>\n\n  <!-- About -->',
+    1
+)
 
-    <div class="menu-bar">
-      <span>File</span>
-      <span>Edit</span>
-      <span>View</span>
-      <span>Help</span>
-    </div>
+# Add some clear retro label copy to titlebar and modal.
+html = html.replace('Windows Message', 'SYSTEM ALERT.EXE')
+html = html.replace('<div style="font-size:55px;">💗🐱</div>', '<div style="font-size:30px;font-weight:900;color:#6c4dff;">!!! SYSTEM MESSAGE !!!</div>')
+html = html.replace('🪟 Start', '★ Start')
+html = html.replace('💻 Stop Bullying With Sticker', '▣ Stop Bullying With Sticker')
 
-    <div class="window-content" id="hero">
-      <div class="eyebrow">★ WELCOME TO MY LITTLE CORNER ★</div>
+# Add image-ready note in code comments so user can later add real GIF files in /assets.
+html = html.replace(
+    '<!-- Floating webcore stickers -->',
+    '<!-- Floating webcore stickers. Later, real GIFs can be added from an /assets folder. -->'
+)
 
-      <div class="cat-banner">🐱 💻 🐈‍⬛</div>
-
-      <h1>STOP USING<br>MY FACE AS A STICKER!</h1>
-
-      <p class="subtitle">
-        This is not a joke if someone is uncomfortable.
-        Respect people's faces, privacy and boundaries.
-      </p>
-
-      <button class="main-button" onclick="scrollToSection('about')">
-        ENTER MY DESKTOP ♡
-      </button>
-
-      <p style="font-size:19px;margin-top:25px;">
-        ★ NO BULLYING RISHAN ★
-      </p>
-    </div>
-  </main>
-
-  <!-- About -->
-  <section class="section" id="about">
-    <div class="card">
-      <div class="card-header">📁 About this website.exe</div>
-      <div class="card-body">
-        <h2>THIS IS A REMINDER.</h2>
-        Using someone's face as a sticker without their permission
-        can be hurtful, embarrassing and disrespectful.
-
-        <p>Funny memes are cool. Making someone uncomfortable is not.</p>
-
-        <div style="text-align:center;font-size:48px;">
-          🐈‍⬛ 💗 🖥️
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sticker wall -->
-  <section class="section" id="stickers">
-    <div class="card">
-      <div class="card-header">🗂️ My Internet Sticker Collection</div>
-      <div class="card-body">
-        <h2>WELCOME TO THE STICKER WALL!</h2>
-        <p>A little collection of goofy internet energy.</p>
-
-        <div class="sticker-wall">
-          <div class="sticker-box" style="--rotation:-4deg">🐱</div>
-          <div class="sticker-box" style="--rotation:3deg">💿</div>
-          <div class="sticker-box" style="--rotation:-2deg">💗</div>
-          <div class="sticker-box" style="--rotation:4deg">🖱️</div>
-          <div class="sticker-box" style="--rotation:2deg">🦋</div>
-          <div class="sticker-box" style="--rotation:-3deg">📀</div>
-          <div class="sticker-box" style="--rotation:4deg">🐈‍⬛</div>
-          <div class="sticker-box" style="--rotation:-4deg">✨</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Message -->
-  <section class="section" id="message">
-    <div class="card">
-      <div class="card-header">💌 Message Center</div>
-      <div class="card-body">
-        <h2>PLEASE RESPECT MY BOUNDARIES.</h2>
-
-        <div class="message" id="messageText">
-          Please stop using my face as a sticker without my permission.
-          I don't find it funny. Respect my privacy and stop bullying me.
-          Thank you.
-        </div>
-
-        <button class="main-button" onclick="copyMessage()">
-          COPY MESSAGE 📋
-        </button>
-
-        <p id="copyStatus" style="font-size:20px;"></p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    ★ MADE WITH LOVE, PIXELS & CATS ★
-    <br>
-    <span style="font-size:17px;">© 2026 — Stop Bullying With Sticker</span>
-  </footer>
-
-</div>
-
-<!-- Fake Windows modal -->
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <div class="titlebar">
-      <span>Windows Message</span>
-      <button onclick="closeModal()">×</button>
-    </div>
-    <div class="modal-content">
-      <div style="font-size:55px;">💗🐱</div>
-      <p id="modalText">Welcome!</p>
-      <button class="secondary-button" onclick="closeModal()">OK</button>
-    </div>
-  </div>
-</div>
-
-<!-- Windows taskbar -->
-<div class="taskbar">
-  <button class="start" onclick="showModal('Welcome to my desktop! ★')">
-    🪟 Start
-  </button>
-  <div class="task-label">💻 Stop Bullying With Sticker</div>
-  <div class="clock" id="clock">00:00</div>
-</div>
-
-<script>
-function scrollToSection(id) {
-  document.getElementById(id).scrollIntoView({
-    behavior: 'smooth'
-  });
-}
-
-function copyMessage() {
-  const message = document.getElementById('messageText').innerText;
-
-  navigator.clipboard.writeText(message).then(() => {
-    document.getElementById('copyStatus').innerText =
-      '★ Message copied successfully! ★';
-  }).catch(() => {
-    document.getElementById('copyStatus').innerText =
-      'Please select and copy the message manually.';
-  });
-}
-
-function showModal(message) {
-  document.getElementById('modalText').innerText = message;
-  document.getElementById('modal').classList.add('show');
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('show');
-}
-
-function minimizeWindow() {
-  document.getElementById('hero').style.display = 'none';
-  setTimeout(() => {
-    document.getElementById('hero').style.display = 'block';
-  }, 1500);
-}
-
-function updateClock() {
-  const now = new Date();
-  document.getElementById('clock').innerText =
-    now.toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-</script>
-
-</body>
-</html>
+out_path = Path("/mnt/data/index-webcore.html")
+out_path.write_text(html, encoding="utf-8")
+print(f"Created {out_path} ({len(html)} characters)")
